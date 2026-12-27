@@ -24,3 +24,8 @@ localpass
 .env.*
 keystore.properties
 signing.properties
+
+# Generated Windows icon resource and desktop binaries
+/kinoko_windows_amd64.syso
+/KinokoServer
+/KinokoServer.exe

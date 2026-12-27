@@ -1,0 +1,2 @@
+9246334f5f2e86fa4cf38b1bd7df480b41f6130029b4298aab93c2bf179c1b65  Kinoko-Desktop-1.4.0-windows-x64.exe
+973b9256617116b6255919c39a3bcaec5a257e32f6bdc5c94d640069c55fb8b9  Kinoko-Desktop-1.4.0-linux-x64.tar.gz

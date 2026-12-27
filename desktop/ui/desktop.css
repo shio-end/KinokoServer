@@ -1,0 +1,94 @@
+#opening {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 40px;
+  background: #f8f8f5;
+  font-weight: 600;
+  z-index: 70;
+  text-align: center;
+}
+#opening[hidden] {
+  display: none;
+}
+#chooseFolder {
+  width: min(94vw, 640px);
+  max-height: 94dvh;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 22px;
+  background: white;
+}
+#chooseFolder::backdrop {
+  background: rgb(0 0 0 / 42%);
+}
+#directory {
+  overflow-y: auto;
+  height: clamp(120px, 39dvh, 390px);
+  border-block: 1px solid #deded8;
+  padding-block: 10px;
+  display: flex;
+  flex-direction: column;
+}
+#directory button {
+  min-height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 9px 12px;
+  gap: 10px;
+  width: 100%;
+}
+#directory button svg:first-child {
+  fill: currentColor;
+}
+#directory button svg:last-child {
+  margin-left: auto;
+  width: 16px;
+}
+#directory button:hover,
+#directory button:focus-visible {
+  background: #eee;
+}
+#locationInput {
+  width: 0;
+  min-width: 80px;
+  font-size: 15px;
+}
+#folderMessage {
+  overflow-wrap: anywhere;
+}
+#chooseFolder #volumes button {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+#folder {
+  direction: ltr;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.desktop .desktopExit {
+  width: 100%;
+  margin-top: 8px;
+}
+@media (min-width: 960px) {
+  .desktop #app .navbrand {
+    font-size: clamp(21px, 1.95vw, 29px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #chooseFolder[open] {
+    animation: enterFolder 0.18s ease-out;
+  }
+}
+@keyframes enterFolder {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

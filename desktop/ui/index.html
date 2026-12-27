@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kinoko Desktop</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <link rel="stylesheet" href="wide.css" />
+    <link rel="stylesheet" href="desktop.css" />
+  </head>
+  <body class="admin desktop">
+    <main id="app"></main>
+    <dialog id="box"></dialog>
+    <dialog id="chooseFolder" aria-labelledby="folderTitle">
+      <div class="stack">
+        <div class="between">
+          <h2 id="folderTitle">เลือกโฟลเดอร์ที่จะแชร์</h2>
+          <button
+            type="button"
+            id="dismiss"
+            class="plain square"
+            aria-label="ปิด"
+          ></button>
+        </div>
+        <form id="place" class="row tight">
+          <button
+            type="button"
+            class="square"
+            id="upDir"
+            aria-label="ขึ้นหนึ่งระดับ"
+          ></button>
+          <input
+            id="locationInput"
+            class="grow"
+            autocomplete="off"
+            aria-label="พาธของโฟลเดอร์"
+            required
+          />
+          <button type="submit">ไป</button>
+        </form>
+        <div class="row wrap tight" id="volumes"></div>
+        <div id="directory" class="stack tight"></div>
+        <small id="folderMessage" role="status"></small>
+        <button id="useFolder" class="gold">เลือกโฟลเดอร์นี้</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <div id="opening" role="status">กำลังเปิด Kinoko Desktop…</div>
+    <script src="icons.js"></script>
+    <script src="desktop.js"></script>
+  </body>
+</html>

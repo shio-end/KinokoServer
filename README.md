@@ -1,8 +1,24 @@
 # Kinoko Cloud 1.4.0 🍄
 
-แอป Android ภาษาไทยสำหรับแบ่งปันไฟล์ เปิดเว็บแบบสแตติก และส่งต่อ HTTP ไปยังบริการในเครื่อง เป็นรุ่นทดสอบสำหรับ ARM64, Android 9 ขึ้นไป ใช้ Android System WebView หรือ Chrome รุ่นใหม่
+แชร์ไฟล์ เปิดเว็บอ่านมังงะ และจัดการหลายพอร์ตจากหน้าควบคุมภาษาไทยบน Android, Windows และ Linux
 
-[ดาวน์โหลด Kinoko-1.4.0.apk](https://github.com/shio-end/KinokoServer/raw/refs/heads/main/downloads/Kinoko-1.4.0.apk) · [วิดีโอสาธิตหน้าจอแนวนอน](docs/Kinoko-Wide-1.4.0.mp4) · [ซอร์สโค้ด ZIP](https://github.com/shio-end/KinokoServer/archive/refs/heads/main.zip)
+| ระบบ | ดาวน์โหลด | วิธีเปิด |
+| --- | --- | --- |
+| Windows x64 | [Kinoko-Desktop-1.4.0-windows-x64.exe](https://github.com/shio-end/KinokoServer/raw/refs/heads/main/downloads/Kinoko-Desktop-1.4.0-windows-x64.exe) | เปิดไฟล์ EXE แล้วเก็บหน้าต่างโปรแกรมไว้ระหว่างแชร์ |
+| Linux x86-64 | [Kinoko-Desktop-1.4.0-linux-x64.tar.gz](https://github.com/shio-end/KinokoServer/raw/refs/heads/main/downloads/Kinoko-Desktop-1.4.0-linux-x64.tar.gz) | แตกไฟล์ เปิดเทอร์มินัลในโฟลเดอร์ที่แตกแล้วรัน `./kinoko` |
+| Android 9+ ARM64 | [Kinoko-1.4.0.apk](https://github.com/shio-end/KinokoServer/raw/refs/heads/main/downloads/Kinoko-1.4.0.apk) | หยุดพอร์ตในแอปก่อนอัปเดต |
+
+[คู่มือ Windows และ Linux](desktop/README.md) · [ตรวจไฟล์เดสก์ท็อปด้วย SHA-256](downloads/Kinoko-Desktop-1.4.0-SHA256SUMS.txt) · [วิดีโอสาธิตหน้าจอแนวนอน](docs/Kinoko-Wide-1.4.0.mp4) · [ซอร์สโค้ด ZIP](https://github.com/shio-end/KinokoServer/archive/refs/heads/main.zip)
+
+## Kinoko Desktop
+
+เปิดโปรแกรมแล้วเบราว์เซอร์จะแสดงหน้าควบคุมในเครื่อง เลือก **สร้างพอร์ต → เลือกโฟลเดอร์ → เพิ่มผู้ใช้ → เริ่มโปรไฟล์** แชร์เฉพาะที่อยู่ของพอร์ตที่ต้องการ และเก็บลิงก์ควบคุมในหน้าต่างโปรแกรมไว้ส่วนตัว
+
+รุ่นเดสก์ท็อปเก็บการตั้งค่าแยกจาก Android และรองรับการเลือก LAN หรือ Tailscale ที่มีอยู่บนเครื่อง หากต้องการใช้ Cloudflare Quick Tunnel ให้ติดตั้ง `cloudflared` แยกต่างหาก รุ่น Linux ผ่านการทดสอบบนเครื่อง Linux กับ Chromium ส่วน Windows ผ่านการตรวจไฟล์และการคอมไพล์ ยังไม่ได้ทดสอบการทำงานบน Windows จริงและยังไม่ได้เซ็นไฟล์ EXE
+
+## Kinoko สำหรับ Android
+
+แอป Android ภาษาไทยสำหรับแบ่งปันไฟล์ เปิดเว็บแบบสแตติก และส่งต่อ HTTP ไปยังบริการในเครื่อง เป็นรุ่นทดสอบสำหรับ ARM64, Android 9 ขึ้นไป ใช้ Android System WebView หรือ Chrome รุ่นใหม่
 
 ไฟล์ APK บน GitHub ใช้การบีบอัดแบบไม่สูญเสียข้อมูลและเซ็นด้วยใบรับรองเดิม เนื้อหาทุกไฟล์ภายในตรงกับรุ่น 1.4.0 ที่แจกก่อนหน้านี้ ตรวจสอบไฟล์ดาวน์โหลดด้วย SHA-256 ด้านล่าง
 
@@ -116,7 +132,7 @@
 - ตัวเลขเซสชันนับการล็อกอินที่ยังไม่หมดอายุ (8 ชั่วโมง) ไม่ใช่การวัดจำนวนคนที่กำลังดูจอตอนนั้น กราฟแสดงปริมาณที่เซิร์ฟเวอร์รับส่งโดยประมาณ
 - ไม่มีการเปิดพอร์ตจริงหรือเชื่อมต่อ Tunnel ระหว่างสร้างแพ็กเกจเพื่อให้บุคคลภายนอกเข้าถึง
 
-## Build and test
+## Android build and test
 
 Source includes the Java server, Android application, web assets, the ARM64 cloudflared executable bundled as a native helper, licenses and loopback integration tests. No developer signing key or user database is included. To build with Linux, JDK 17 or 21, Android SDK platform 35 and build tools 35.0.0, zip, xz-utils and OpenSSL, run the following commands from the project root. The build extracts the included ARM64 binary from `lib/arm64-v8a/libcloudflared.so.xz` into `out/`.
 
