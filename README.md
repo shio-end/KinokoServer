@@ -1,16 +1,20 @@
-# Kinoko Cloud 1.4.0 🍄
+# Kinoko Server 🍄
 
 แชร์ไฟล์ เปิดเว็บอ่านมังงะ และจัดการหลายพอร์ตจากหน้าควบคุมภาษาไทยบน Android, Windows และ Linux
 
 | ระบบ | ดาวน์โหลด | วิธีเปิด |
 | --- | --- | --- |
-| Windows x64 | [Kinoko-Desktop-1.4.0-windows-x64.exe](https://github.com/shio-end/KinokoServer/raw/refs/heads/main/downloads/Kinoko-Desktop-1.4.0-windows-x64.exe) | เปิดไฟล์ EXE แล้วเก็บหน้าต่างโปรแกรมไว้ระหว่างแชร์ |
-| Linux x86-64 | [Kinoko-Desktop-1.4.0-linux-x64.tar.gz](https://github.com/shio-end/KinokoServer/raw/refs/heads/main/downloads/Kinoko-Desktop-1.4.0-linux-x64.tar.gz) | แตกไฟล์ เปิดเทอร์มินัลในโฟลเดอร์ที่แตกแล้วรัน `./kinoko` |
+| Windows x64 | [Kinoko-Desktop-1.5.0-windows-x64.exe](https://github.com/shio-end/KinokoServer/raw/refs/heads/main/downloads/Kinoko-Desktop-1.5.0-windows-x64.exe) | เปิดไฟล์ EXE แล้วเก็บหน้าต่างโปรแกรมไว้ระหว่างแชร์ |
+| Linux x86-64 | [Kinoko-Desktop-1.5.0-linux-x64.tar.gz](https://github.com/shio-end/KinokoServer/raw/refs/heads/main/downloads/Kinoko-Desktop-1.5.0-linux-x64.tar.gz) | แตกไฟล์ เปิดเทอร์มินัลในโฟลเดอร์ที่แตกแล้วรัน `./kinoko` |
 | Android 9+ ARM64 | [Kinoko-1.4.0.apk](https://github.com/shio-end/KinokoServer/raw/refs/heads/main/downloads/Kinoko-1.4.0.apk) | หยุดพอร์ตในแอปก่อนอัปเดต |
 
-[คู่มือ Windows และ Linux](desktop/README.md) · [ตรวจไฟล์เดสก์ท็อปด้วย SHA-256](downloads/Kinoko-Desktop-1.4.0-SHA256SUMS.txt) · [วิดีโอสาธิตหน้าจอแนวนอน](docs/Kinoko-Wide-1.4.0.mp4) · [ซอร์สโค้ด ZIP](https://github.com/shio-end/KinokoServer/archive/refs/heads/main.zip)
+[คู่มือ Windows และ Linux](desktop/README.md) · [ตรวจไฟล์เดสก์ท็อปด้วย SHA-256](downloads/Kinoko-Desktop-1.5.0-SHA256SUMS.txt) · [วิดีโอสาธิตหน้าจอแนวนอน](docs/Kinoko-Wide-1.4.0.mp4) · [ซอร์สโค้ด ZIP](https://github.com/shio-end/KinokoServer/archive/refs/heads/main.zip)
 
-## Kinoko Desktop
+## Kinoko Desktop 1.5.0
+
+[ดูวิดีโอหน้าควบคุมเดสก์ท็อป](docs/Kinoko-Desktop-1.5.0.mp4)
+
+Windows และ Linux มีหน้าควบคุมสำหรับจอคอมโดยเฉพาะ เลือกแถวในตารางพอร์ตเพื่อดูโฟลเดอร์ ลิงก์ และ QR ด้านข้าง กรองสถานะ เรียงพอร์ต และตรวจสิทธิ์ผู้ใช้แยกตามบริการได้ กด **Ctrl+K** เพื่อค้นหาพอร์ต บัญชี หรือคำสั่ง รุ่นนี้คงหน้าตา Android และหน้าเว็บที่ผู้รับใช้เข้าถึงไฟล์ไว้เหมือนเดิม
 
 เปิดโปรแกรมแล้วเบราว์เซอร์จะแสดงหน้าควบคุมในเครื่อง เลือก **สร้างพอร์ต → เลือกโฟลเดอร์ → เพิ่มผู้ใช้ → เริ่มโปรไฟล์** แชร์เฉพาะที่อยู่ของพอร์ตที่ต้องการ และเก็บลิงก์ควบคุมในหน้าต่างโปรแกรมไว้ส่วนตัว
 

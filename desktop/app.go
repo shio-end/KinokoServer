@@ -80,7 +80,7 @@ func (m *manager) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/":
 			asset(w, m.files, "desktop/ui/index.html")
-		case "/desktop.js", "/desktop.css":
+		case "/desktop.js", "/desktop.css", "/workspace.js":
 			asset(w, m.files, "desktop/ui"+r.URL.Path)
 		case "/favicon.ico":
 			asset(w, m.files, "res/drawable-nodpi/icon.png")
@@ -190,7 +190,7 @@ func Run(files fs.FS) error {
 	version := flag.Bool("version", false, "Print version and exit")
 	flag.Parse()
 	if *version {
-		fmt.Println("Kinoko Desktop 1.4.0 •", runtime.GOOS, runtime.GOARCH)
+		fmt.Println("Kinoko Desktop 1.5.0 •", runtime.GOOS, runtime.GOARCH)
 		return nil
 	}
 	abs, err := filepath.Abs(*dir)
@@ -228,7 +228,7 @@ func Run(files fs.FS) error {
 			cancel()
 		}
 	}()
-	fmt.Printf("Kinoko Desktop 1.4.0  |  %s %s\nPrivate control panel (keep this link private):\n%s\nKeep this window open. Press Ctrl+C to stop.\n", runtime.GOOS, runtime.GOARCH, control)
+	fmt.Printf("Kinoko Desktop 1.5.0  |  %s %s\nPrivate control panel (keep this link private):\n%s\nKeep this window open. Press Ctrl+C to stop.\n", runtime.GOOS, runtime.GOARCH, control)
 	if !*noBrowser {
 		go openBrowser(control)
 	}

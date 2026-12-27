@@ -114,7 +114,7 @@
     }
   };
   async function poll() {
-    if (closed || busy || document.hidden) return;
+    if (closed || busy || document.hidden) return false;
     const before = revision;
     try {
       const update = await call("status");
@@ -129,6 +129,7 @@
       if (update.status.completed < model.status.completed) return;
       Object.assign(model, update);
       refresh();
+      return true;
     } catch (e) {
       if (!closed)
         toast("ติดต่อ Kinoko Desktop ไม่ได้ โปรดตรวจสอบว่าโปรแกรมยังเปิดอยู่");
@@ -181,8 +182,7 @@
     },
   };
   for (const f of ["motion", "qrcode", "network", "admin"]) await script(f);
-  const drawOriginal = draw,
-    editOriginal = editPort;
+  const editOriginal = editPort;
   editPort = (id) => {
     editOriginal(id);
     if (draft.root) el("folder").textContent = draft.root;
@@ -195,39 +195,21 @@
           "ติดตั้ง cloudflared ใน PATH แล้วเปิด Kinoko ใหม่เพื่อใช้ลิงก์ภายนอก";
     }
   };
-  draw = () => {
-    drawOriginal();
-    const rail = document.querySelector(".railFoot span");
-    if (rail)
-      rail.textContent =
-        (model.os === "windows" ? "WINDOWS" : "LINUX") + " / 1.4.0";
-    const heading = document.querySelector(".hero h1");
-    if (page === 0 && heading) heading.textContent = "Kinoko Desktop";
-    if (page === 3) {
-      const panels = document.querySelectorAll("#bodyPane .pad>.panel");
-      const about = panels[panels.length - 1];
-      if (about) {
-        const label = about.querySelector("small");
-        if (label)
-          label.innerHTML = label.innerHTML.replace(
-            "Cloudflared 2026.12.2 · Termux / Apache 2.0",
-            "Desktop · " +
-              (model.os === "windows" ? "Windows" : "Linux") +
-              " x64",
-          );
-        const quit = document.createElement("button");
-        quit.className = "desktopExit red";
-        quit.textContent = "หยุดทุกพอร์ตและออกจากโปรแกรม";
-        quit.onclick = async () => {
-          if (confirm("หยุดการแชร์ทั้งหมดและปิด Kinoko Desktop?")) {
-            await call("shutdown");
-            stop("ปิด Kinoko Desktop แล้ว ปิดแท็บนี้ได้เลย");
-          }
-        };
-        about.append(quit);
+  await script("workspace");
+  startWorkspace({
+    system: model.os === "windows" ? "Windows" : "Linux",
+    hasTunnel: model.tunnelAvailable,
+    poll,
+    quit: async () => {
+      if (!confirm("หยุดการแชร์ทั้งหมดและปิด Kinoko Desktop?")) return;
+      try {
+        await call("shutdown");
+        stop("ปิด Kinoko Desktop แล้ว ปิดแท็บนี้ได้เลย");
+      } catch (e) {
+        toast(e.message);
       }
-    }
-  };
+    },
+  });
   opening.hidden = true;
   draw();
   setInterval(poll, 2000);
