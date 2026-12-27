@@ -1,0 +1,663 @@
+/* Kinoko • ink and paper. Motion is scoped to an interaction or a state change. */
+:root {
+  --settle: cubic-bezier(0.2, 0.82, 0.22, 1);
+  --glide: cubic-bezier(0.23, 0.95, 0.34, 1);
+  --press-time: 80ms;
+  --fast: 140ms;
+  --mid: 220ms;
+  --deep: #141413;
+}
+button,
+.btn,
+.routepick,
+.switch {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button,
+.btn {
+  --press-scale: 0.965;
+  font-weight: 600;
+  transition:
+    background-color var(--fast) ease-out,
+    border-color var(--fast) ease-out,
+    box-shadow var(--fast) ease-out,
+    transform 205ms var(--settle),
+    color var(--fast) ease-out;
+}
+button.square {
+  --press-scale: 0.88;
+}
+.full,
+.netline,
+.file,
+dialog button.gold,
+#submit {
+  --press-scale: 0.982;
+}
+button.pushed:enabled,
+button:active:enabled,
+.btn.pushed,
+.btn:active {
+  transform: translateY(1.5px) scale(var(--press-scale));
+  transition-duration: var(--press-time);
+}
+button.plain.pushed:enabled,
+button.square.pushed:enabled,
+.netline.pushed {
+  background-color: #e8e8e4;
+}
+button.gold,
+.btn.gold,
+.admin .hero .gold {
+  background-color: var(--deep);
+  border-color: #101010;
+  color: white;
+  background-image: linear-gradient(174deg, #ffffff12, transparent 70%);
+  box-shadow:
+    inset 0 1px 0 #ffffff26,
+    0 2px 0 #050505,
+    0 4px 9px #12120b16;
+}
+.hero .gold {
+  min-height: 44px;
+  padding-inline: 18px;
+  gap: 10px;
+}
+button.full.gold,
+dialog .gold,
+#submit,
+.btn.gold {
+  min-height: 47px;
+  border-radius: 14px;
+}
+button.gold.pushed:enabled,
+.hero button.gold.pushed:enabled,
+.btn.gold.pushed,
+button.gold:active:enabled {
+  background-color: #333331;
+  box-shadow:
+    inset 0 1px 2px #0004,
+    0 0 0 #050505;
+}
+button:disabled,
+button:disabled:active {
+  cursor: default;
+  transform: none;
+}
+button:focus-visible,
+.btn:focus-visible,
+.switch input:focus-visible + i,
+.routepick input:focus-visible {
+  outline: 2px solid #252522;
+  outline-offset: 3px;
+}
+input:not([type="checkbox"]):focus,
+select:focus,
+.search:focus-within {
+  outline: 0;
+  border-color: #20201e;
+  box-shadow: 0 0 0 3px #22221f14;
+}
+.search input#query:focus {
+  box-shadow: none;
+}
+button.square,
+.admin .panel .item .square {
+  border-radius: 13px;
+}
+.admin .profilebar .square:last-child {
+  background: #1a1a19;
+  color: white;
+  border: 1px solid #0e0e0e;
+}
+.admin .profilebar .square:last-child.pushed {
+  background: #444;
+}
+.admin .panel .item .square {
+  background: #f3f3f0;
+  width: 42px;
+  min-height: 42px;
+}
+.admin .top .square,
+.sheethead button,
+.admin .netline .nicicon {
+  border-radius: 50%;
+}
+.hero .issue {
+  color: #595954;
+  letter-spacing: 1.5px;
+}
+.hero .dot {
+  width: 8px;
+  height: 8px;
+  margin-left: 2px;
+  margin-right: 8px;
+}
+.hero .mint .dot {
+  box-shadow: 0 0 0 3px #14141419;
+}
+.admin .netline {
+  border: 1px solid #eaeae6;
+  background: #f6f6f3;
+}
+.admin .netline .nicicon {
+  box-shadow: 0 1px 3px #2221;
+  transition: transform var(--mid) var(--settle);
+}
+.admin .netline.pushed .nicicon {
+  transform: scale(0.92);
+}
+.netline:after {
+  transition: transform var(--fast) ease-out;
+}
+.netline.pushed:after {
+  transform: translateX(2px) rotate(45deg);
+}
+.panel .detail {
+  min-height: 40px;
+  padding-inline: 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.netcard .detail {
+  background: #f4f4f2;
+  color: #222;
+}
+.netcard .detail.pushed {
+  background: #deded9;
+}
+button.red:not(.square) {
+  text-decoration: none;
+  background: #f8f8f6;
+  border: 1px dashed #b5b5b0;
+}
+button.red:not(.square).pushed {
+  background: #deded9;
+}
+.urlrow button,
+.ipblock button {
+  min-height: 41px;
+  width: 41px;
+}
+.admin #bodyPane {
+  overflow-anchor: none;
+}
+.admin .nav {
+  border-color: #dfdfdb;
+  box-shadow: 0 -4px 16px #1111110a;
+}
+.nav .rail {
+  --slot: 0;
+  flex: 1;
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  background: white;
+  border-radius: 15px;
+}
+.nav .rail button {
+  min-width: 0;
+  min-height: 54px;
+  background: white;
+  font-weight: 600;
+}
+.nav .rail button.on {
+  background: var(--deep);
+  color: white;
+}
+.nav .rail button.on svg {
+  stroke-width: 2.1;
+}
+.nav .rail button:focus-visible {
+  outline-offset: -4px;
+}
+@supports (mix-blend-mode: difference) {
+  /* A single moving background keeps icons legible even halfway between stops. */
+  .nav .rail:before {
+    content: "";
+    position: absolute;
+    background: #171716;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: calc((100% - 18px) / 4);
+    border-radius: 15px;
+    pointer-events: none;
+    transform: translateX(calc((100% + 6px) * var(--slot)));
+    transition: transform 260ms var(--glide);
+  }
+  .nav .rail button,
+  .nav .rail button.on,
+  .nav .rail button:hover,
+  .nav .rail button.pushed {
+    background: transparent;
+    color: white;
+    mix-blend-mode: difference;
+    outline-color: white;
+    position: relative;
+  }
+}
+.nav .rail button svg {
+  transition: transform 170ms var(--settle);
+}
+.nav .rail button.on svg {
+  transform: translateY(-1px);
+}
+.nav .rail button.pushed svg {
+  transform: scale(0.86);
+}
+@media (min-width: 820px) {
+  .admin .nav {
+    box-shadow: none;
+  }
+  .admin .nav .rail {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 54px);
+    flex: none;
+  }
+  .admin .nav .rail:before {
+    width: 100%;
+    height: 54px;
+    transform: translateY(calc((100% + 6px) * var(--slot)));
+  }
+  .nav .rail button.on svg {
+    transform: translateX(1px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  button.gold:hover:enabled,
+  .btn.gold:hover,
+  .admin .hero .gold:hover {
+    background-color: #30302e;
+  }
+  .nav .rail button:not(.on):hover svg {
+    transform: translateY(-2px);
+  }
+  button.square:not(.gold):not(:disabled):hover,
+  .panel .detail:hover:enabled {
+    background-color: #e9e9e6;
+  }
+  .admin .netline:hover {
+    border-color: #c7c7c2;
+    background: #efefeb;
+  }
+  .netline:hover:after {
+    transform: translateX(2px) rotate(45deg);
+  }
+  .shelves .tile:hover,
+  .tiles .tile:not(.selected):hover {
+    border-color: #bdbdb7;
+    box-shadow: 0 4px 10px #0000000a;
+    transform: translateY(-1px);
+  }
+}
+
+/* Switch travel keeps its endpoint visible while a request is in flight. */
+.switch i {
+  --dx: 0px;
+  position: relative;
+  width: 48px;
+  height: 28px;
+  padding: 3px;
+  background-color: #d1d1cd;
+  box-shadow: inset 0 0 0 1px #00000009;
+  transition:
+    background-color 155ms ease-out,
+    box-shadow var(--fast) ease-out;
+}
+.switch i:before {
+  width: 22px;
+  height: 22px;
+  background: white;
+  transform: translateX(var(--dx));
+  box-shadow: 0 1px 4px #1113;
+  transition: transform 210ms var(--glide);
+}
+.switch input:checked + i {
+  --dx: 20px;
+  background: #181817;
+}
+.switch input:checked + i:before {
+  transform: translateX(var(--dx));
+}
+.switch.pushed input:enabled + i:before {
+  transform: translateX(var(--dx)) scale(0.88);
+  transition-duration: var(--press-time);
+}
+.switch i:after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 10px;
+  width: 7px;
+  height: 3px;
+  border-bottom: 1.8px solid #111;
+  border-left: 1.8px solid #111;
+  transform: translateX(var(--dx)) rotate(-45deg) scale(0.6);
+  opacity: 0;
+  transition:
+    transform 210ms var(--glide),
+    opacity 100ms ease-out;
+}
+.switch input:checked + i:after {
+  opacity: 1;
+  transform: translateX(var(--dx)) rotate(-45deg) scale(1);
+}
+.switch input[aria-busy="true"] + i {
+  opacity: 1;
+  background: #62625f;
+}
+.switch input[aria-busy="true"] + i:after {
+  opacity: 1;
+  left: 7px;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border: 2px dotted #161616;
+  border-right-color: transparent;
+  border-radius: 50%;
+  transform: translateX(var(--dx));
+  animation: waiting 720ms linear infinite;
+}
+@keyframes waiting {
+  to {
+    transform: translateX(var(--dx)) rotate(360deg);
+  }
+}
+.routepick,
+.routepick .nicicon,
+.tile,
+.search {
+  transition:
+    background-color var(--fast) ease-out,
+    color var(--fast) ease-out,
+    border-color var(--fast) ease-out,
+    box-shadow var(--fast) ease-out,
+    transform 180ms var(--settle);
+}
+.routepick:has(input:checked) {
+  background: #f1f1ee;
+}
+.routepick.pushed .nicicon {
+  transform: scale(0.9);
+}
+.routepick input,
+.tile > input {
+  accent-color: #141413;
+}
+.quickset button {
+  min-height: 40px;
+  border-radius: 12px;
+}
+.quickset button[aria-pressed="true"],
+.presets button[aria-pressed="true"] {
+  color: white;
+  background: #191918;
+  border-color: #191918;
+}
+.presets {
+  gap: 7px;
+}
+.presets button {
+  min-height: 40px;
+  padding: 8px 10px;
+  flex: auto;
+}
+.segmented {
+  position: relative;
+}
+.segmented button {
+  position: relative;
+  min-height: 42px;
+}
+@supports (mix-blend-mode: difference) {
+  .segmented {
+    isolation: isolate;
+    --version: 0;
+  }
+  .segmented:before {
+    position: absolute;
+    content: "";
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 13px) / 2);
+    border-radius: 10px;
+    transform: translateX(calc((100% + 5px) * var(--version)));
+    background: #1a1a19;
+    transition: transform var(--mid) var(--glide);
+  }
+  .segmented button,
+  .segmented button.on,
+  .segmented button.pushed {
+    background: transparent;
+    mix-blend-mode: difference;
+    color: white;
+    outline-color: white;
+  }
+}
+dialog {
+  overscroll-behavior: contain;
+}
+dialog[open] {
+  animation: arrive 230ms var(--settle);
+}
+dialog[open]::backdrop {
+  animation: shade 160ms ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.35;
+    transform: translateY(14px) scale(0.983);
+  }
+}
+@keyframes shade {
+  from {
+    opacity: 0;
+  }
+}
+@supports (transition-behavior: allow-discrete) {
+  dialog:not([open]),
+  dialog:not([open])::backdrop {
+    transition:
+      opacity 140ms ease-out,
+      transform 150ms ease-out,
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+    opacity: 0;
+    pointer-events: none;
+  }
+  dialog:not([open]) {
+    transform: translateY(8px) scale(0.99);
+  }
+}
+@keyframes appearA {
+  from {
+    opacity: 0.38;
+    transform: translate3d(calc(10px * var(--direction, 0)), 7px, 0);
+  }
+}
+@keyframes appearB {
+  from {
+    opacity: 0.38;
+    transform: translate3d(calc(10px * var(--direction, 0)), 7px, 0);
+  }
+}
+[data-enter] {
+  animation: appearA var(--mid) var(--settle);
+}
+[data-enter="b"] {
+  animation-name: appearB;
+}
+.admin .hero [data-enter] {
+  animation-duration: 190ms;
+}
+.login #login,
+.cloud #actions:not(:empty),
+#progress:not([hidden]),
+#err:not(:empty),
+#error:not(:empty) {
+  animation: appearA 175ms var(--settle);
+}
+#toast:not(:empty) {
+  animation: notify 170ms var(--settle);
+}
+@keyframes notify {
+  from {
+    opacity: 0.3;
+    transform: translate(-50%, 7px);
+  }
+}
+#progress {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#progress .meter {
+  margin-bottom: 0;
+}
+#progress .meter div {
+  width: 100%;
+  transform-origin: left center;
+  transition: transform 155ms ease-out;
+}
+#progress small {
+  font-variant-numeric: tabular-nums;
+}
+.hero .gold[aria-busy="true"] svg,
+#submit[aria-busy="true"] svg {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.tile .thumb img {
+  transition: opacity var(--fast) ease-out;
+}
+.tile .file.pushed {
+  transform: scale(0.979);
+}
+.tile .play {
+  transition: transform var(--mid) var(--glide);
+}
+.tile .file.pushed .play {
+  transform: scale(0.85);
+}
+.cloud .filters button,
+.cloud .actions button {
+  min-height: 41px;
+}
+.cloud .filters button {
+  font-weight: 600;
+}
+.cloud .filters button.on {
+  background-color: #171716;
+  color: white;
+}
+.cloud .filters button:not(.on).pushed {
+  background-color: #ebebe7;
+}
+.cloud .filters button.on svg {
+  animation: focusIn 170ms var(--settle);
+}
+@keyframes focusIn {
+  from {
+    transform: scale(0.84);
+  }
+}
+@media (max-width: 380px) {
+  .admin .top {
+    padding-inline: 11px;
+  }
+  .item {
+    gap: 7px;
+  }
+  .quickset button {
+    padding-inline: 5px;
+  }
+  .urlrow button,
+  .ipblock button,
+  .admin .panel .item .square {
+    width: 37px;
+    min-height: 40px;
+  }
+  .nav .rail button {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+  button:enabled:active,
+  button.pushed:enabled,
+  .btn.pushed,
+  .tile:hover,
+  .nav .rail button svg,
+  .routepick.pushed .nicicon,
+  .netline.pushed .nicicon,
+  .netline.pushed:after,
+  .netline:hover:after,
+  .tile .file.pushed .play {
+    transform: none !important;
+  }
+  .switch.pushed input:enabled + i:before {
+    transform: translateX(var(--dx)) !important;
+  }
+}
+:root[data-still] *,
+:root[data-still] *::before,
+:root[data-still] *::after,
+:root[data-still] dialog::backdrop {
+  animation: none !important;
+  transition: none !important;
+}
+:root[data-still] button.pushed,
+:root[data-still] button:active,
+:root[data-still] .nav .rail button svg,
+:root[data-still] .routepick.pushed .nicicon,
+:root[data-still] .netline.pushed .nicicon,
+:root[data-still] .netline.pushed:after,
+:root[data-still] .netline:hover:after {
+  transform: none !important;
+}
+:root[data-still] .switch.pushed input:enabled + i:before {
+  transform: translateX(var(--dx)) !important;
+}
+
+.library[aria-busy="true"] :is(#shelf, #gallery) {
+  opacity: 0.65;
+  transition: opacity 120ms 120ms;
+}
+.library[aria-busy="true"] {
+  cursor: progress;
+}
+
+.segmented[data-change="right"]::before {
+  animation: toV6 190ms var(--glide);
+}
+.segmented[data-change="left"]::before {
+  animation: toV4 190ms var(--glide);
+}
+@keyframes toV6 {
+  from {
+    transform: translateX(0);
+  }
+}
+@keyframes toV4 {
+  from {
+    transform: translateX(calc(100% + 5px));
+  }
+}

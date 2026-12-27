@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.oshi.kinoko" android:versionCode="140" android:versionName="1.4.0">
+ <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+ <queries><package android:name="com.tailscale.ipn"/></queries>
+ <application android:label="Kinoko Cloud" android:icon="@drawable/icon" android:allowBackup="false" android:extractNativeLibs="true" android:usesCleartextTraffic="true" android:theme="@style/Theme">
+  <activity android:name=".Main" android:exported="true" android:windowSoftInputMode="adjustResize" android:configChanges="keyboardHidden|screenSize|orientation|smallestScreenSize">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+  <service android:name=".Host" android:exported="false" android:foregroundServiceType="specialUse">
+   <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started multi-port personal HTTP server for chosen folders and local websites until explicit stop"/>
+  </service>
+ </application>
+</manifest>

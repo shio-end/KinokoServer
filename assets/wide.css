@@ -1,0 +1,1323 @@
+/* Kinoko • two-page spread. The same inputs and controls survive rotation. */
+.story,
+.wideOnly,
+.identity > svg,
+.previewHead button:is([data-act="expand"], [data-act="collapse"]) {
+  display: none;
+}
+.identity {
+  margin-top: 6px;
+}
+@media (min-width: 760px), (min-width: 620px) and (orientation: landscape) {
+  :root {
+    --rail: clamp(202px, 19vw, 266px);
+    --gutter: clamp(22px, 3vw, 54px);
+    --carbon: #19191a;
+    --page: #f7f7f4;
+    --side-pad: 17px;
+    --hair: #deded9;
+  }
+  .wideOnly {
+    display: block;
+  }
+  button.square,
+  .sheethead button,
+  .urlrow button,
+  .ipblock button,
+  .profilebar .square,
+  .admin .panel .item .square,
+  .admin .panel .detail,
+  .quickset button,
+  .segmented button,
+  .cloud .actions button,
+  #crumbs button {
+    min-height: 44px;
+  }
+  button.square,
+  .sheethead button,
+  .urlrow button,
+  .ipblock button,
+  .profilebar .square,
+  .admin .panel .item .square {
+    width: 44px;
+  }
+  .sheethead button {
+    border-radius: 50%;
+  }
+  .login {
+    background: #fff;
+    display: block;
+    padding: 0;
+  }
+  .login main {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(358px, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    align-items: center;
+    justify-items: center;
+    --content: min(410px, 80%);
+  }
+  .login .story {
+    grid-column: 1;
+    grid-row: 1/-1;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    align-self: start;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 39% 1fr;
+    grid-template-rows: 52% 48%;
+    border: clamp(10px, 1.35vw, 24px) solid white;
+    isolation: isolate;
+    overflow: hidden;
+    background: white;
+  }
+  .story .frame {
+    position: relative;
+    container-type: size;
+    overflow: hidden;
+  }
+  .story .frame:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: white url(manga.webp) no-repeat;
+    background-size: max(101%, 156vh) auto;
+    background-size: max(101cqw, 307cqh) auto;
+  }
+  .story .wave {
+    grid-column: 1/-1;
+    margin-bottom: -2.5vh;
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  }
+  .story .wave:before {
+    background-position: 87% 0.4%;
+  }
+  .story .gate {
+    grid-column: 1;
+    margin-top: calc(-2.5vh + 9px);
+    margin-right: -3.4vw;
+    clip-path: polygon(0 8%, 100% 2%, 77% 100%, 0 100%);
+  }
+  .story .gate:before {
+    background-position: 18% 50%;
+  }
+  .story .read {
+    grid-column: 2;
+    margin-top: calc(-4.2vh + 9px);
+    margin-left: -1.9vw;
+    clip-path: polygon(17% 7%, 100% 0, 100% 100%, 0 100%);
+  }
+  .story .read:before {
+    background-position: 74% 99.6%;
+  }
+  .login main > .brand,
+  .login main > .hero,
+  .login main > #login {
+    grid-column: 2;
+    width: var(--content);
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .login main > .brand {
+    grid-row: 1;
+    align-self: end;
+    font-size: clamp(25px, 2.3vw, 40px);
+    letter-spacing: -1.3px;
+    padding-top: 34px;
+  }
+  .login .brand svg {
+    width: 1.3em;
+    height: 1.3em;
+  }
+  .login main > .hero {
+    grid-row: 2;
+    min-height: auto;
+    border: 0;
+    margin: clamp(30px, 6vh, 72px) 0 0;
+    padding: 0 0 17px;
+    border-bottom: 1px solid #d9d9d5;
+    overflow: visible;
+  }
+  .login .hero:before,
+  .login .hero:after {
+    display: none;
+  }
+  .login .hero > div.stack {
+    width: 100%;
+    max-width: 100%;
+    gap: 8px;
+  }
+  .login .hero #site {
+    font-size: clamp(32px, 3.65vw, 60px);
+    line-height: 1.14;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    overflow-wrap: anywhere;
+  }
+  .login #mode {
+    order: -1;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+  .login main > #login {
+    grid-row: 3;
+    gap: 18px;
+    padding: 21px 0 38px;
+    border-radius: 0;
+  }
+  .login #login h2 {
+    font-size: 20px;
+    gap: 10px;
+  }
+  .login #login h2 svg {
+    width: 21px;
+  }
+  .login #portLabel {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .login .secret,
+  .login .identity {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .login #login label {
+    font-size: 15px;
+  }
+  .login #login :is(#username, #pwd) {
+    height: 52px;
+    padding: 0 48px;
+    border-radius: 13px;
+    background-color: #fafaf9;
+  }
+  .login #login :is(#username, #pwd):focus {
+    background-color: white;
+  }
+  .login .identity > svg,
+  .login .secret span {
+    display: flex;
+    position: absolute;
+    left: 16px;
+    color: #575754;
+    pointer-events: none;
+  }
+  .login .identity > svg,
+  .login .secret svg {
+    width: 20px;
+    height: 20px;
+  }
+  .login #eye {
+    position: absolute;
+    right: 4px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+  }
+  .login #eye:is(:hover, .pushed) {
+    background: #eaeae6;
+  }
+  .login #submit {
+    min-height: 54px;
+    border-radius: 13px;
+    margin-top: 6px;
+    gap: 14px;
+    font-size: 17px;
+  }
+  .login #error:not(:empty) {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  /* The library and local server share a dark navigation spine. */
+  .admin,
+  .cloud {
+    background: var(--page);
+    --tray: 0px;
+  }
+  .admin main#app,
+  .cloud main#app {
+    max-width: none;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0 0 0 var(--rail);
+    border: 0;
+    background: var(--page);
+  }
+  .admin #app .nav,
+  .cloud #app aside {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0 auto 0 0;
+    transform: none;
+    width: var(--rail);
+    height: 100vh;
+    height: 100dvh;
+    padding: calc(26px + env(safe-area-inset-top)) var(--side-pad)
+      max(16px, env(safe-area-inset-bottom));
+    gap: 0;
+    background: var(--carbon);
+    color: white;
+    border: 0;
+    overflow: auto;
+    z-index: 5;
+    scrollbar-width: thin;
+    box-shadow: none;
+  }
+  .admin #app .navbrand,
+  .cloud #app header .brand {
+    display: flex;
+    white-space: nowrap;
+    font-size: clamp(20px, 1.8vw, 26px);
+    gap: 8px;
+    letter-spacing: -0.9px;
+    color: white;
+    margin: 0;
+    padding-inline: 2px;
+  }
+  .admin #app .navbrand svg,
+  .cloud #app header .brand svg {
+    width: 1.29em;
+    height: 1.29em;
+  }
+  .railTitle {
+    font-size: 13px;
+    line-height: 19px;
+    color: #bcbcb9;
+    margin: 38px 14px 12px;
+    font-weight: 500;
+  }
+  .admin #app .nav .rail,
+  .cloud #app aside .filters {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: 50px;
+    gap: 6px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    align-content: start;
+    flex: none;
+    background: transparent;
+    overflow: visible;
+  }
+  .admin #app .nav .rail {
+    background: var(--carbon);
+  }
+  .admin #app .nav .rail:before {
+    background: white;
+    width: 100%;
+    height: 50px;
+    border-radius: 12px;
+    transform: translateY(calc((100% + 6px) * var(--slot)));
+  }
+  .admin #app .nav .rail button,
+  .cloud #app aside .filters button {
+    width: 100%;
+    height: 50px;
+    min-height: 50px;
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    border: 0;
+    border-radius: 12px;
+    padding: 0 14px;
+    gap: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    background: transparent;
+    color: #f6f6f3;
+  }
+  .admin #app .rail button svg,
+  .cloud #app .filters button svg {
+    width: 21px;
+    height: 21px;
+  }
+  .admin #app .nav .rail button:focus-visible,
+  .cloud #app .filters button:focus-visible {
+    outline-color: #eee;
+    outline-offset: -3px;
+  }
+  .cloud #app aside .filters button.on {
+    background: white;
+    color: #151515;
+  }
+  .cloud #app aside .filters button:not(.on):is(:hover, .pushed) {
+    background: #303030;
+  }
+  @supports not (mix-blend-mode: difference) {
+    .admin #app .nav .rail button.on {
+      background: white;
+      color: #151515;
+    }
+  }
+  .railFoot {
+    margin-top: auto;
+    padding-top: 30px;
+    flex: none;
+  }
+  .inkPortrait {
+    background: url(manga.webp) 83% 99.7% / auto 308% no-repeat;
+    aspect-ratio: 1.14;
+    clip-path: polygon(0 11%, 100% 0, 100% 89%, 0 100%);
+  }
+  .admin .nav[data-scene="0"] .inkPortrait {
+    background-position: 82% 0.35%;
+  }
+  .admin .nav[data-scene="1"] .inkPortrait,
+  .admin .nav[data-scene="3"] .inkPortrait {
+    background-position: 81% 50%;
+  }
+  .railFoot span {
+    display: block;
+    margin: 17px 0 6px 4px;
+    font: 600 10px/1.4 monospace;
+    letter-spacing: 1.5px;
+    color: #afafab;
+  }
+  .cloud #app header.top {
+    z-index: 6;
+    position: fixed;
+    inset: 0 auto auto 0;
+    display: flex;
+    background: #19191a;
+    padding: calc(26px + env(safe-area-inset-top)) var(--side-pad) 14px;
+    border: 0;
+    width: var(--rail);
+    min-height: 0;
+  }
+  .cloud #app header .grow {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: var(--rail);
+    padding: 11px var(--side-pad) max(12px, env(safe-area-inset-bottom));
+    color: #fff;
+    background: var(--carbon);
+    border-top: 1px solid #ffffff26;
+    gap: 10px;
+  }
+  .cloud #app header .grow b {
+    background: none;
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    padding: 0;
+  }
+  .cloud #app header .grow button {
+    color: #fff;
+    border-radius: 12px;
+  }
+  .cloud #app header .grow button:is(:hover, .pushed) {
+    background: #383838;
+  }
+  .avatar {
+    background: #ffffff18;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .avatar svg {
+    width: 19px;
+  }
+  .cloud #app aside {
+    padding-top: calc(66px + env(safe-area-inset-top));
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .cloud .railTitle {
+    margin-top: 19px;
+  }
+  .cloud .railFoot {
+    padding-top: 24px;
+    padding-bottom: 6px;
+  }
+  .cloud #app .shell {
+    display: block;
+    padding: 0 var(--gutter) 52px;
+    margin: 0 auto;
+    max-width: 1700px;
+    min-width: 0;
+  }
+  .cloud .library {
+    container: library / inline-size;
+    min-width: 0;
+    gap: 20px;
+  }
+  .cloud .library .hero {
+    border-radius: 0;
+    margin: 0;
+    padding: calc(28px + env(safe-area-inset-top)) 0 21px;
+    gap: 14px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-height: 0;
+    background: transparent;
+    border-width: 0 0 1px;
+    border-color: var(--hair);
+    overflow: visible;
+  }
+  .cloud .library .hero::before,
+  .cloud .library .hero::after {
+    display: none;
+  }
+  .cloud .library .hero .stack {
+    grid-template-columns: minmax(0, auto) auto;
+    gap: 5px 13px;
+    align-items: center;
+    max-width: 100%;
+  }
+  .cloud .hero .issue {
+    grid-column: 1/-1;
+    font-size: 11px;
+    letter-spacing: 1.75px;
+    overflow-wrap: anywhere;
+  }
+  .cloud #head {
+    font-size: clamp(28px, 2.7vw, 39px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+  }
+  .cloud #count {
+    font-size: 13px;
+    border-radius: 7px;
+    background: #e9e9e5;
+    padding: 4px 9px;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .cloud .toolset {
+    max-width: 100%;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .cloud .toolset button {
+    gap: 8px;
+    border-radius: 11px;
+    min-height: 46px;
+    padding-inline: 14px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .cloud .toolset .gold {
+    order: 1;
+    padding-inline: 18px;
+  }
+  .cloud .toolset svg {
+    width: 19px;
+  }
+  .cloud .browserbar {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cloud .browserbar #crumbs {
+    flex-basis: 145px;
+    gap: 3px;
+    min-width: 0;
+  }
+  .cloud #crumbs b,
+  .cloud #crumbs button {
+    font-size: 15px;
+  }
+  .cloud #crumbs button {
+    overflow-wrap: anywhere;
+  }
+  .cloud #crumbs button[data-act="root"] {
+    width: 44px;
+    background: #ebebe7;
+  }
+  .cloud .search {
+    width: clamp(180px, 20vw, 360px);
+    max-width: 100%;
+    flex: 0 1 auto;
+    border-radius: 11px;
+  }
+  .cloud #sort {
+    width: 116px;
+    background-color: white;
+    border-radius: 11px;
+    font-size: 15px;
+  }
+  .cloud .actions {
+    top: 10px;
+    border-radius: 13px;
+    border: 1px solid var(--hair);
+    box-shadow: 0 3px 14px #0001;
+    gap: 6px;
+  }
+  .cloud .collection {
+    margin-bottom: 13px;
+    gap: 10px;
+  }
+  .cloud .collection h2 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .cloud .collection i {
+    background: var(--hair);
+  }
+  .cloud .collection span {
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+  }
+  .cloud .shelves,
+  .cloud .tiles:not(.list) {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, clamp(182px, 16vw, 250px)), 1fr)
+    );
+    gap: clamp(12px, 1.25vw, 24px);
+  }
+  .cloud .shelves .file {
+    min-height: 67px;
+    gap: 7px;
+    padding-left: 36px;
+  }
+  .cloud .shelves .file > svg {
+    display: block;
+    margin-right: 7px;
+  }
+  .cloud .shelves .tile,
+  .cloud .tiles .tile {
+    border-radius: 14px;
+    box-shadow: 0 2px 4px #00000005;
+  }
+  .cloud .tile.selected {
+    border-color: #151515;
+    box-shadow: 0 0 0 1px #151515;
+  }
+  .cloud.inspecting .tile:has(.file[aria-current="true"]) {
+    outline: 2px solid #171719;
+    outline-offset: 2px;
+  }
+  .cloud .tile:not(.folder) .label {
+    padding: 14px;
+  }
+  .cloud .list .tile .label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+  }
+  .cloud .list .tile .label small {
+    white-space: nowrap;
+  }
+  .cloud .tile > input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+  .cloud .tiles:not(.list) .thumb {
+    aspect-ratio: 1.46;
+  }
+  .previewNav {
+    display: flex;
+  }
+  .previewNav span {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .fileFacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: space-between;
+    border-top: 1px solid var(--hair);
+    padding: 14px 0 0;
+  }
+  .fileFacts b {
+    font-size: 14px;
+  }
+  .cloud .media .previewHead .row {
+    gap: 3px;
+  }
+  .cloud .media .previewHead .clip {
+    font-size: 17px;
+    min-width: 0;
+  }
+  .cloud .media img,
+  .cloud .media video {
+    max-height: 55dvh;
+  }
+}
+@media (min-width: 960px) {
+  .cloud.inspecting {
+    --tray: clamp(330px, 30vw, 520px);
+  }
+  .cloud.inspecting main#app {
+    padding-right: var(--tray);
+  }
+  .cloud.inspecting .library {
+    gap: 16px;
+  }
+  .cloud.inspecting .browserbar #crumbs {
+    flex-basis: 100%;
+  }
+  .cloud.inspecting .browserbar .search {
+    flex: 1;
+  }
+  .cloud #box.media.docked {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    z-index: 4;
+    border-radius: 0;
+    width: var(--tray);
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    max-width: none;
+    padding: 12px 22px 30px;
+    border: 0;
+    border-left: 1px solid var(--hair);
+    background: white;
+    box-shadow: -6px 0 20px #11111103;
+  }
+  .cloud #box.docked .previewHead {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .cloud #box.docked .previewHead .clip {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 16px;
+  }
+  .cloud #box.docked .previewHead [data-act="expand"],
+  .cloud #box:not(.docked) .previewHead [data-act="collapse"] {
+    display: inline-flex;
+  }
+  .cloud #box.docked .stack {
+    gap: 19px;
+  }
+  .cloud #box.docked .stack > img {
+    background: #f3f3f1;
+    object-fit: contain;
+    min-height: 150px;
+  }
+  .cloud #box.docked .stack > video {
+    background: #141414;
+  }
+  .cloud #box.docked .btn {
+    width: 100%;
+  }
+  .cloud.inspecting .tiles:not(.list),
+  .cloud.inspecting .shelves {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 165px), 1fr));
+  }
+  .cloud.inspecting main#app .shell {
+    padding-inline: clamp(16px, 2vw, 38px);
+  }
+}
+@media (min-width: 760px), (min-width: 620px) and (orientation: landscape) {
+  .admin #bodyPane {
+    max-width: 1580px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) 40px;
+    position: relative;
+  }
+  .admin #bodyPane > .top {
+    position: absolute;
+    inset: calc(32px + env(safe-area-inset-top)) var(--gutter) auto auto;
+    z-index: 1;
+    background: none;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+    min-height: 44px;
+  }
+  .admin #bodyPane > .top .brand {
+    display: none;
+  }
+  .admin #bodyPane > .top .row {
+    gap: 8px;
+  }
+  .admin #bodyPane > .top button {
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    background: #fff;
+    width: 44px;
+    min-height: 44px;
+  }
+  .admin #bodyPane > .top button:is(:hover, .pushed) {
+    background: #eaeae6;
+  }
+  .admin #bodyPane > .hero {
+    margin: 0 0 22px;
+    padding: calc(27px + env(safe-area-inset-top)) 168px 22px 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    min-height: 110px;
+    overflow: visible;
+  }
+  .admin #bodyPane > .hero::before,
+  .admin #bodyPane > .hero::after {
+    display: none;
+  }
+  .admin #bodyPane .hero .stack {
+    display: grid;
+    gap: 5px 16px;
+    align-items: center;
+    grid-template-columns: minmax(0, auto) auto minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+  }
+  .admin #bodyPane .hero .issue {
+    grid-column: 1/3;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+  .admin #bodyPane .hero h1 {
+    font-size: clamp(27px, 2.65vw, 39px);
+    line-height: 1.3;
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .admin #bodyPane .hero .stack > div:last-child {
+    grid-column: 3;
+    grid-row: 1/3;
+    justify-self: end;
+  }
+  .admin #bodyPane .hero .mint,
+  .admin #bodyPane .hero .sub {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 13px;
+    white-space: nowrap;
+    margin: 0;
+  }
+  .admin #bodyPane .hero .gold {
+    margin: 0;
+    border-radius: 13px;
+    white-space: nowrap;
+    gap: 8px;
+    min-height: 46px;
+  }
+  .admin #bodyPane .pad {
+    gap: 18px;
+    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+  }
+  .admin .pad > .profilebar,
+  .admin .pad > .warn {
+    grid-column: 1/-1;
+  }
+  .admin #bodyPane .panel {
+    padding: 21px;
+    border-radius: 17px;
+    border: 1px solid #dfdfdb;
+    box-shadow: 0 2px 6px #15151003;
+  }
+  .admin #bodyPane .panel.profilebar {
+    padding: 10px 14px 10px 20px;
+    gap: 14px;
+  }
+  .admin #bodyPane .profilebar h2 {
+    font-size: 15px;
+    gap: 10px;
+    border-right: 1px solid var(--hair);
+    padding-right: 18px;
+  }
+  .admin .profilebar .row {
+    gap: 7px;
+  }
+  .admin .profilebar select {
+    height: 44px;
+  }
+  .admin .profilebar .square {
+    min-height: 44px;
+    width: 44px;
+  }
+  .admin #bodyPane .profilebar button:first-of-type {
+    background: #f6f6f3;
+  }
+  .admin #bodyPane .dashSide {
+    display: grid;
+    align-content: start;
+    gap: 18px;
+    min-width: 0;
+  }
+  .admin #bodyPane .dashSide > div.panel,
+  .admin #bodyPane .graphcard {
+    order: 0;
+  }
+  .admin #bodyPane .graphcard {
+    grid-column: 1/-1;
+  }
+  .admin #bodyPane .servercard {
+    align-self: stretch;
+  }
+  .admin #bodyPane .netline {
+    display: grid;
+    gap: 8px;
+    padding: 13px;
+  }
+  .admin #bodyPane .netline::after {
+    display: block;
+  }
+  .admin #bodyPane .linkset:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border: 0;
+  }
+  .admin #bodyPane .servercard .stats {
+    margin-top: 16px;
+  }
+  .admin .servercard .stats b {
+    font-size: clamp(18px, 1.5vw, 22px);
+  }
+  .admin .servercard .stats small {
+    font-size: 13px;
+  }
+  .admin .servercard .stats + .line + p {
+    margin-top: 14px;
+    font-size: 14px;
+  }
+  .admin #bodyPane .strip {
+    margin: 16px 0;
+    border-radius: 12px;
+    aspect-ratio: 3.2;
+    background: url(manga.webp) 50% 50% / 100% auto no-repeat;
+  }
+  .admin .standby p {
+    font-weight: 600;
+  }
+  .admin #app[data-page="1"] #bodyPane .pad > .portlist {
+    grid-column: 1;
+    position: sticky;
+    top: 18px;
+  }
+  .admin
+    #app[data-page="1"]
+    #bodyPane
+    .pad
+    > .panel:not(.profilebar, .portlist) {
+    grid-column: 2;
+  }
+  .admin #app[data-page="2"] #bodyPane .pad > .checkAccess {
+    grid-column: 1;
+    position: sticky;
+    top: 18px;
+  }
+  .admin #app[data-page="2"] #bodyPane .pad > .accountList {
+    grid-column: 2;
+  }
+  .admin #app[data-page="2"] #bodyPane .pad > .accountList:only-child {
+    grid-column: 1/-1;
+  }
+  .admin #bodyPane .panel .item {
+    gap: 12px;
+    padding-block: 16px;
+  }
+  .admin #bodyPane .item .emblem {
+    width: 46px;
+    height: 46px;
+  }
+  .admin #bodyPane .item .grow b {
+    font-size: 16px;
+  }
+  .admin #bodyPane .item .grow small {
+    font-size: 13px;
+  }
+  .admin #app[data-page="3"] #bodyPane .pad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .admin #history {
+    max-height: 280px;
+    overflow: auto;
+  }
+  .admin #bodyPane .panel {
+    overflow-wrap: anywhere;
+  }
+  .admin #box.editor {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: clamp(468px, 48vw, 640px);
+    max-width: 96vw;
+    padding: 0 clamp(20px, 2.3vw, 40px) max(34px, env(safe-area-inset-bottom));
+    border-radius: 21px 0 0 21px;
+    box-shadow: -4px 0 40px #0002;
+    scroll-padding: 88px 0 85px;
+  }
+  .admin #box.editor .sheethead {
+    padding: 17px 0;
+  }
+  .admin #box.editor .sheethead h2 {
+    font-size: 23px;
+  }
+  .admin #box.editor > .stack {
+    gap: 17px;
+  }
+  .admin #box.editor[open],
+  .cloud #box.docked[open] {
+    animation-name: turnPage;
+  }
+  @keyframes turnPage {
+    from {
+      opacity: 0.5;
+      transform: translateX(24px);
+    }
+  }
+  .admin #box.editor > .stack > button.gold {
+    min-height: 50px;
+  }
+  .admin #box.editor .switch i {
+    margin-right: 3px;
+  }
+  .admin #box.editor .switch {
+    min-height: 53px;
+  }
+  .admin #box.editor::backdrop {
+    background: #13131469;
+  }
+}
+@media (min-width: 960px) and (max-width: 1100px) {
+  .admin #bodyPane .netline {
+    padding: 10px;
+  }
+  .admin #bodyPane .panel {
+    padding: 16px;
+  }
+  .admin #bodyPane .panel .item {
+    gap: 7px;
+  }
+  .admin #bodyPane .panel .item .emblem {
+    display: none;
+  }
+  .admin #bodyPane .stats small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 959.98px) and (min-width: 760px),
+  (max-width: 959.98px) and (min-width: 620px) and (orientation: landscape) {
+  :root {
+    --rail: 104px;
+    --side-pad: 9px;
+    --gutter: 20px;
+  }
+  .admin #app .nav,
+  .cloud #app header.top {
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: max(17px, env(safe-area-inset-top));
+  }
+  .cloud #app header.top {
+    justify-content: center;
+  }
+  .admin #app .navbrand span,
+  .cloud #app .brand span,
+  .railTitle,
+  .railFoot span,
+  .cloud #app .avatar {
+    display: none;
+  }
+  .admin #app .navbrand svg,
+  .cloud #app header .brand svg {
+    width: 34px;
+    height: 34px;
+  }
+  .admin #app .navbrand {
+    margin: 0 auto 20px;
+  }
+  .admin #app .nav .rail,
+  .cloud #app aside .filters {
+    grid-auto-rows: 66px;
+    width: 100%;
+    gap: 6px;
+  }
+  .admin #app .nav .rail:before {
+    height: 66px;
+  }
+  .admin #app .nav .rail button,
+  .cloud #app aside .filters button {
+    min-height: 66px;
+    height: 66px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .cloud #app header .grow {
+    flex-direction: column;
+    padding: 7px;
+    gap: 0;
+  }
+  .cloud #app header .grow b {
+    flex: none;
+    max-width: 100%;
+    font-size: 13px;
+  }
+  .railFoot {
+    width: 100%;
+  }
+  .inkPortrait {
+    aspect-ratio: 0.69;
+  }
+  .admin #bodyPane .panel {
+    padding: 15px;
+  }
+  .admin #bodyPane .pad {
+    gap: 13px;
+  }
+  .admin #bodyPane .dashSide {
+    gap: 13px;
+  }
+  .admin #bodyPane .hero .stack {
+    gap: 4px 11px;
+  }
+  .admin #bodyPane .hero .sub,
+  .admin #bodyPane .hero .mint {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .admin #bodyPane .hero .stack > div:last-child {
+    grid-row: 1/4;
+  }
+  .admin #bodyPane .hero h1 {
+    font-size: 26px;
+  }
+  .admin #app[data-page="0"] .pad {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+  .admin #bodyPane .netline {
+    padding: 10px;
+  }
+  .admin #bodyPane .netline::after {
+    display: none;
+  }
+  .admin #bodyPane .netline .grow small {
+    font-size: 12px;
+  }
+  .admin #bodyPane .stats small {
+    font-size: 12px;
+  }
+  .admin #bodyPane .item .emblem {
+    display: none;
+  }
+  .admin #bodyPane .panel .item {
+    gap: 7px;
+  }
+  .cloud .toolset button {
+    font-size: 13px;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .cloud .shelves,
+  .cloud .tiles:not(.list) {
+    grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+  }
+  .cloud .browserbar #crumbs {
+    flex-basis: 100%;
+  }
+  .cloud .browserbar .search {
+    flex: 1;
+  }
+  .login main {
+    --content: 84%;
+  }
+}
+@media (min-width: 620px) and (max-width: 759.98px) and (orientation: landscape) {
+  :root {
+    --rail: 91px;
+    --gutter: 15px;
+  }
+  .login main {
+    grid-template-columns: 1fr minmax(332px, 1.12fr);
+  }
+  .admin #bodyPane .pad,
+  .admin #app[data-page="0"] .pad,
+  .admin #app[data-page="3"] #bodyPane .pad {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin #bodyPane .dashSide {
+    display: contents;
+  }
+  .admin #bodyPane .dashSide > div.panel {
+    order: 1;
+  }
+  .admin #bodyPane .graphcard {
+    order: 2;
+  }
+  .admin #app:is([data-page="1"], [data-page="2"]) #bodyPane .pad > .panel {
+    grid-column: 1 !important;
+    position: static !important;
+  }
+  .admin #bodyPane .profilebar h2 {
+    display: none;
+  }
+  .admin #bodyPane .hero .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .admin #bodyPane .hero h1 {
+    font-size: 23px;
+  }
+  .admin #bodyPane .hero .issue {
+    display: none;
+  }
+  .admin #bodyPane .hero .stack > div:last-child {
+    flex-basis: 100%;
+  }
+  .admin #bodyPane > .top {
+    top: 16px;
+  }
+  .admin #bodyPane > .hero {
+    padding-top: 18px;
+    margin-bottom: 12px;
+  }
+}
+@media (max-height: 610px) {
+  .railFoot {
+    display: none;
+  }
+}
+@media (max-height: 600px) and (min-width: 620px) and (orientation: landscape) {
+  .login main {
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .login main > .brand {
+    padding-top: 15px;
+    font-size: 22px;
+  }
+  .login main > .hero {
+    margin-top: 13px;
+    padding-bottom: 9px;
+  }
+  .login main > #login {
+    padding: 12px 0 18px;
+    gap: 9px;
+  }
+  .login .hero #site {
+    font-size: 29px;
+  }
+  .login #mode {
+    font-size: 10px;
+  }
+  .login #login :is(#username, #pwd) {
+    height: 45px;
+  }
+  .login #submit {
+    min-height: 46px;
+  }
+  .login .hero > div.stack {
+    gap: 2px;
+  }
+  .admin #app .nav .rail,
+  .cloud #app aside .filters {
+    grid-auto-rows: 52px;
+    gap: 4px;
+  }
+  .admin #app .nav .rail button,
+  .cloud #app aside .filters button {
+    gap: 2px;
+    height: 52px;
+    min-height: 52px;
+  }
+  .admin #app .nav .rail:before {
+    height: 52px;
+    transform: translateY(calc((100% + 4px) * var(--slot)));
+  }
+  .cloud .library .hero {
+    padding-block: 13px;
+  }
+  .cloud .library {
+    gap: 12px;
+  }
+}
+
+/* The preview can leave a smaller library even on a large monitor. */
+@container library (max-width: 655px) {
+  .cloud .toolset button {
+    padding-inline: 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .cloud #head {
+    font-size: 26px;
+  }
+  .cloud .shelves .label {
+    padding-right: 0;
+    font-size: 14px;
+  }
+  .cloud .shelves .file {
+    gap: 5px;
+  }
+}
+@container library (max-width: 573px) {
+  .cloud .toolset button:not(.gold) {
+    width: 44px;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+  .cloud #count {
+    display: none;
+  }
+  .cloud #head {
+    font-size: 23px;
+  }
+}
+@media (min-width: 760px) and (orientation: portrait) {
+  .story .wave:before {
+    background-position: 77% 0.4%;
+  }
+  .story .read:before {
+    background-position: 75% 99.6%;
+  }
+}
+@media (min-width: 620px) and (max-width: 959.98px) {
+  .cloud .inkPortrait,
+  .admin .nav[data-scene="0"] .inkPortrait,
+  .admin .nav[data-scene="1"] .inkPortrait,
+  .admin .nav[data-scene="3"] .inkPortrait,
+  .admin .nav[data-scene="2"] .inkPortrait {
+    background-position-x: 76%;
+  }
+}
+@media (min-width: 620px) and (max-height: 409px) {
+  .login main > .brand {
+    display: none;
+  }
+  .login main > .hero {
+    margin-top: 10px;
+  }
+  .login main > #login {
+    gap: 7px;
+    padding-block: 9px;
+  }
+  .login #submit {
+    margin-top: 0;
+  }
+  .login #mode {
+    display: none;
+  }
+}
